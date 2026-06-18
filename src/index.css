@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+*{
+  font-family: 'Outfit', sans-serif;
+}
+
+/* This runs CSS only when printing (window.print() or browser print). */
+@media print {
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+
+  body * {        
+    /* Hide everything first.
+    body * → selects every element inside <body>. */
+    visibility: hidden;
+  }
+
+  /* Show only resume section */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+
+  }
+
+}
